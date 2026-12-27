@@ -1,0 +1,355 @@
+{
+  "baseline": {
+    "sql_count": 26,
+    "median_ms": 140.60933099972317,
+    "samples_ms": [
+      123.84121200011577,
+      141.09293399815215,
+      182.08869999944,
+      182.67954100156203,
+      171.57777100146632,
+      185.07120099820895,
+      122.80717700195964,
+      118.01827900126227,
+      117.1402889995079,
+      149.5759800018277,
+      131.63804199939477,
+      138.76978699772735,
+      149.40754900089814,
+      140.68726900222828,
+      134.87612300014007,
+      130.63869799952954,
+      130.11540199659066,
+      141.8783400004031,
+      141.02947900028084,
+      145.09280000129365,
+      140.53139299721806,
+      127.25473399768816,
+      136.65840099929483,
+      146.69143200080725,
+      152.3164430000179,
+      148.65246000044863,
+      142.29597899975488,
+      139.04832499974873,
+      135.79899000251316,
+      130.9822359980899
+    ],
+    "items_query_plan": [
+      [
+        2,
+        0,
+        216,
+        "SCAN order_items"
+      ]
+    ],
+    "orders_query_plan": [
+      [
+        4,
+        0,
+        216,
+        "SCAN orders"
+      ]
+    ],
+    "fixed_query_plan": [
+      [
+        2,
+        0,
+        0,
+        "CO-ROUTINE o"
+      ],
+      [
+        6,
+        2,
+        216,
+        "SCAN orders"
+      ],
+      [
+        23,
+        0,
+        216,
+        "SCAN i"
+      ],
+      [
+        25,
+        0,
+        45,
+        "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+      ],
+      [
+        30,
+        0,
+        0,
+        "BLOOM FILTER ON o (id=?)"
+      ],
+      [
+        42,
+        0,
+        46,
+        "SEARCH o USING AUTOMATIC COVERING INDEX (id=?)"
+      ],
+      [
+        48,
+        0,
+        0,
+        "USE TEMP B-TREE FOR GROUP BY"
+      ],
+      [
+        96,
+        0,
+        0,
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    ],
+    "trace": [
+      "SELECT id, user_id FROM orders WHERE user_id = 50 ORDER BY id LIMIT 25",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 50\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 150\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 250\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 350\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 450\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 550\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 650\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 750\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 850\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 950\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1050\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1150\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1250\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1350\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1450\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1550\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1650\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1750\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1850\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1950\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 2050\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 2150\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 2250\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 2350\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 2450\n        "
+    ]
+  },
+  "indexes_only": {
+    "sql_count": 26,
+    "median_ms": 0.40678550067241304,
+    "samples_ms": [
+      0.48530300045968033,
+      0.42394599950057454,
+      0.40554299994255416,
+      0.40176000038627535,
+      0.4130520028411411,
+      0.39990399818634614,
+      0.42333599776611663,
+      0.40165099926525727,
+      0.39983899841899984,
+      0.41228199916076846,
+      0.3990619989053812,
+      0.4404169994813856,
+      0.4042190012114588,
+      0.5156820006959606,
+      0.4952000017510727,
+      0.40382900260738097,
+      0.37480399987543933,
+      0.3761589978239499,
+      0.3832649999822024,
+      0.37197600249783136,
+      0.39322199882008135,
+      0.40852699748938903,
+      0.404747999709798,
+      0.4080280014022719,
+      0.39998499778448604,
+      0.43720099711208604,
+      0.42872199992416427,
+      0.4244859992468264,
+      0.4310280019126367,
+      0.4328739996708464
+    ],
+    "items_query_plan": [
+      [
+        3,
+        0,
+        62,
+        "SEARCH order_items USING INDEX idx_items_order_id (order_id=?)"
+      ]
+    ],
+    "orders_query_plan": [
+      [
+        4,
+        0,
+        58,
+        "SEARCH orders USING COVERING INDEX idx_orders_user_id (user_id=?)"
+      ]
+    ],
+    "fixed_query_plan": [
+      [
+        2,
+        0,
+        0,
+        "CO-ROUTINE o"
+      ],
+      [
+        6,
+        2,
+        58,
+        "SEARCH orders USING COVERING INDEX idx_orders_user_id (user_id=?)"
+      ],
+      [
+        26,
+        0,
+        49,
+        "SCAN o"
+      ],
+      [
+        29,
+        0,
+        62,
+        "SEARCH i USING INDEX idx_items_order_id (order_id=?)"
+      ],
+      [
+        36,
+        0,
+        45,
+        "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+      ],
+      [
+        39,
+        0,
+        0,
+        "USE TEMP B-TREE FOR GROUP BY"
+      ],
+      [
+        87,
+        0,
+        0,
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    ],
+    "trace": [
+      "SELECT id, user_id FROM orders WHERE user_id = 50 ORDER BY id LIMIT 25",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 50\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 150\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 250\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 350\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 450\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 550\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 650\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 750\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 850\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 950\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1050\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1150\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1250\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1350\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1450\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1550\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1650\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1750\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1850\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 1950\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 2050\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 2150\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 2250\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 2350\n        ",
+      "\n            SELECT SUM(i.quantity * p.price_cents) AS total_cents,\n                   SUM(i.quantity) AS item_count\n            FROM order_items i JOIN products p ON p.id = i.product_id\n            WHERE i.order_id = 2450\n        "
+    ]
+  },
+  "fixed": {
+    "sql_count": 1,
+    "median_ms": 0.2171794985770248,
+    "samples_ms": [
+      0.299968000035733,
+      0.27367200164007954,
+      0.23267700089490972,
+      0.22591899687540717,
+      0.24072900123428553,
+      0.22422400070354342,
+      0.23268999939318746,
+      0.2213949992437847,
+      0.21647700123139657,
+      0.21499099966604263,
+      0.2242680020572152,
+      0.20304300051066093,
+      0.19975699979113415,
+      0.20096099979127757,
+      0.1989129996218253,
+      0.20739199680974707,
+      0.2006739996431861,
+      0.20019099974888377,
+      0.21351399846025743,
+      0.21341300089261495,
+      0.22278200049186125,
+      0.21652999930665828,
+      0.22055500085116364,
+      0.21352600015234202,
+      0.22515799719258212,
+      0.2178289978473913,
+      0.2156490008928813,
+      0.21787700097775087,
+      0.2158269999199547,
+      0.22335799803840928
+    ],
+    "items_query_plan": [
+      [
+        3,
+        0,
+        62,
+        "SEARCH order_items USING INDEX idx_items_order_id (order_id=?)"
+      ]
+    ],
+    "orders_query_plan": [
+      [
+        4,
+        0,
+        58,
+        "SEARCH orders USING COVERING INDEX idx_orders_user_id (user_id=?)"
+      ]
+    ],
+    "fixed_query_plan": [
+      [
+        2,
+        0,
+        0,
+        "CO-ROUTINE o"
+      ],
+      [
+        6,
+        2,
+        58,
+        "SEARCH orders USING COVERING INDEX idx_orders_user_id (user_id=?)"
+      ],
+      [
+        26,
+        0,
+        49,
+        "SCAN o"
+      ],
+      [
+        29,
+        0,
+        62,
+        "SEARCH i USING INDEX idx_items_order_id (order_id=?)"
+      ],
+      [
+        36,
+        0,
+        45,
+        "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+      ],
+      [
+        39,
+        0,
+        0,
+        "USE TEMP B-TREE FOR GROUP BY"
+      ],
+      [
+        87,
+        0,
+        0,
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    ],
+    "trace": [
+      "\n    SELECT o.id, o.user_id, SUM(i.quantity * p.price_cents) AS total_cents,\n           SUM(i.quantity) AS item_count\n    FROM (SELECT id, user_id FROM orders WHERE user_id = 50 ORDER BY id LIMIT 25) o\n    JOIN order_items i ON i.order_id = o.id\n    JOIN products p ON p.id = i.product_id\n    GROUP BY o.id, o.user_id ORDER BY o.id\n"
+    ]
+  }
+}
